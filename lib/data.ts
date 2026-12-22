@@ -16,6 +16,20 @@ export type Project = {
   note?: string;
 };
 
+export type Featured = {
+  title: string;
+  /** tipo e contexto, ex.: "Site institucional · Cliente" */
+  kind: string;
+  summary: string;
+  points: string[];
+  stack: string[];
+  image: { src: string; alt: string; width: number; height: number; position?: string };
+  /** link principal: o trabalho no ar ou o repositório */
+  href: string;
+  hrefLabel: string;
+  code?: string;
+};
+
 export type Experience = {
   role: string;
   company: string;
@@ -71,23 +85,74 @@ export const experiences: Experience[] = [
   },
 ];
 
-export const categories: Category[] = ["Web", "Mobile", "Design", "Algoritmos"];
-
-export const projects: Project[] = [
+export const featured: Featured[] = [
+  {
+    title: "One Tech Films",
+    kind: "Site de produtora · em desenvolvimento",
+    summary:
+      "Design e desenvolvimento do novo site de uma produtora audiovisual, com a imagem em primeiro lugar e a página contando a história conforme a pessoa rola.",
+    points: [
+      "Abertura com shader em WebGL que queima a tela e revela o site",
+      "Mural, showreel 3×3 e títulos em fatias guiados pelo scroll",
+      "Zero dependências: HTML, CSS e JavaScript puros",
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "WebGL"],
+    image: {
+      src: "/projetos/one-tech.jpg",
+      alt: "Topo do site da One Tech Films com o título Imagens que fazem sua marca ser lembrada",
+      width: 1600,
+      height: 1000,
+    },
+    href: "https://site-one-tech.vercel.app",
+    hrefLabel: "Ver site",
+    code: "https://github.com/talles1x/Site-One-Tech",
+  },
+  {
+    title: "Chatbot Telecom",
+    kind: "Atendimento no WhatsApp · provedor de internet",
+    summary:
+      "Bot de WhatsApp integrado ao sistema do provedor (SGP), com painel web para a equipe acompanhar a fila, a ficha do cliente e os relatórios.",
+    points: [
+      "2ª via com PIX, liberação de confiança e triagem de suporte",
+      "Transcrição de áudio com Whisper local, sem API paga",
+      "Mais de 100 frases reais testadas na interpretação de texto",
+    ],
+    stack: ["Node.js", "JavaScript", "API REST", "SSE"],
+    image: {
+      src: "/projetos/chatbot-telecom.jpg",
+      alt: "Painel de conversas do Chatbot Telecom com a fila de atendimento e uma conversa aberta",
+      width: 828,
+      height: 387,
+      position: "left center",
+    },
+    href: "https://github.com/talles1x/Chatbot-Telecom",
+    hrefLabel: "Ver projeto",
+  },
   {
     title: "Baby Piscinas",
-    summary: "Landing page de vendas desenhada no Figma e levada para produção.",
-    highlights: [
+    kind: "Landing page de vendas · cliente",
+    summary: "Landing page desenhada no Figma e levada para produção, focada em gerar pedidos de orçamento.",
+    points: [
       "Formulário de orçamento e WhatsApp com mensagem pronta",
       "SEO com dados estruturados e prévia de compartilhamento",
       "Eventos de conversão no GA4",
     ],
     stack: ["React", "TypeScript", "Vite", "Figma"],
-    team: "Cliente",
-    categories: ["Web", "Design"],
-    links: [],
-    note: "Código privado do cliente",
+    image: {
+      src: "/projetos/baby-piscinas.jpg",
+      alt: "Topo da landing page da Baby Piscinas com o título Proteção inteligente para quem você mais ama",
+      width: 760,
+      height: 475,
+    },
+    href: "https://babypiscinasbr.com.br",
+    hrefLabel: "Ver site",
   },
+];
+
+export const categories: Category[] = ["Web", "Mobile", "Design", "Algoritmos"];
+
+export const projects: Project[] = [
+
   {
     title: "Heavy",
     summary: "E-commerce de moda com vitrine, página de produto e login.",
@@ -205,10 +270,5 @@ export const uxLaws: UxLaw[] = [
     applied: "Cada interação, como este card de Design ↔ Código, responde na hora.",
     target: "design-code",
   },
-  {
-    name: "Efeito estética-usabilidade",
-    rule: "Interfaces bonitas parecem mais fáceis de usar.",
-    applied: "O carro 3D chama atenção, mas os controles continuam poucos, grandes e com rótulo.",
-    target: "garagem-canvas",
-  },
+
 ];

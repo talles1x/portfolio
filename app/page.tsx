@@ -1,6 +1,6 @@
 import { CommandPalette } from "@/components/CommandPalette";
 import { DesignCode } from "@/components/DesignCode";
-import { Garage } from "@/components/Garage";
+import { Featured } from "@/components/Featured";
 import { Header } from "@/components/Header";
 import { ArrowDown, ArrowUpRight, Github, Linkedin } from "@/components/Icons";
 import { Projects } from "@/components/Projects";
@@ -49,7 +49,7 @@ export default function Home() {
             <div className="mt-10 grid grid-cols-[1fr_auto] gap-3 sm:flex sm:flex-wrap sm:items-center">
               <a
                 id="hero-cta"
-                href="#projetos"
+                href="#destaques"
                 className="col-span-2 inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-accent-solid px-7 text-base font-semibold text-on-accent transition-transform hover:-translate-y-0.5 active:translate-y-0"
               >
                 Ver projetos
@@ -85,8 +85,20 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ---------- Projetos em destaque ---------- */}
+        <Section
+          id="destaques"
+          wide
+          index="01"
+          label="destaques"
+          title="Trabalhos no ar."
+          intro="Projetos reais, de clientes e meus, com o link para ver funcionando."
+        >
+          <Featured />
+        </Section>
+
         {/* ---------- Sobre ---------- */}
-        <Section id="sobre" index="01" label="sobre" title="Design e código no mesmo lugar.">
+        <Section id="sobre" index="02" label="sobre" title="Design e código no mesmo lugar.">
           <div className="grid gap-10 md:grid-cols-[1.5fr_1fr]">
             <div className="space-y-5 text-lg leading-relaxed text-fg/90">
               {profile.about.map((p) => (
@@ -111,7 +123,7 @@ export default function Home() {
         </Section>
 
         {/* ---------- Experiência ---------- */}
-        <Section id="experiencia" index="02" label="experiência" title="Onde já atuei.">
+        <Section id="experiencia" index="03" label="experiência" title="Onde já atuei.">
           <ol className="relative space-y-10 border-l border-line pl-8">
             {experiences.map((exp) => (
               <li key={exp.company} className="relative">
@@ -136,10 +148,10 @@ export default function Home() {
         {/* ---------- Projetos ---------- */}
         <Section
           id="projetos"
-          index="03"
+          index="04"
           label="projetos"
-          title="O que eu construí."
-          intro="Projetos próprios, de clientes e da faculdade. Filtre pelo tipo que mais te interessa."
+          title="Outros projetos."
+          intro="Projetos próprios e da faculdade, todos com link para o código. Filtre pelo tipo que mais te interessa."
         >
           <Projects />
         </Section>
@@ -147,7 +159,7 @@ export default function Home() {
         {/* ---------- Leis de UX ---------- */}
         <Section
           id="ux"
-          index="04"
+          index="05"
           label="leis de ux"
           title="As Leis de UX deste site."
           intro="Cada decisão aqui tem um motivo. Clique numa lei para ver onde ela foi aplicada."
@@ -156,7 +168,7 @@ export default function Home() {
         </Section>
 
         {/* ---------- Stack ---------- */}
-        <Section id="stack" index="05" label="stack" title="Ferramentas do dia a dia.">
+        <Section id="stack" index="06" label="stack" title="Ferramentas do dia a dia.">
           <div id="stack-grid" className="grid gap-4 sm:grid-cols-2">
             {Object.entries(stack).map(([group, items]) => (
               <div key={group} className="rounded-3xl border border-line bg-surface p-6">
@@ -171,17 +183,6 @@ export default function Home() {
               </div>
             ))}
           </div>
-        </Section>
-
-        {/* ---------- Garagem 3D ---------- */}
-        <Section
-          id="garagem"
-          index="06"
-          label="garagem"
-          title="Fora do código: carros."
-          intro="Gosto muito de carros, então montei um configurador 3D direto no navegador. Gire, troque a cor e acenda os faróis."
-        >
-          <Garage />
         </Section>
 
         {/* ---------- Contato ---------- */}

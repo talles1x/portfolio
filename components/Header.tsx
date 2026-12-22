@@ -6,6 +6,7 @@ import { Search } from "./Icons";
 import { ThemeToggle } from "./ThemeToggle";
 
 export const nav = [
+  { label: "Destaques", id: "destaques" },
   { label: "Sobre", id: "sobre" },
   { label: "Experiência", id: "experiencia" },
   { label: "Projetos", id: "projetos" },
