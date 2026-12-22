@@ -1,6 +1,6 @@
 # Portfólio — Talles Oliveira
 
-Meu portfólio pessoal como **Front-end Developer & UI/UX Designer**, feito com **Next.js, TypeScript e Tailwind CSS**.
+Meu portfólio pessoal como **Full Stack Developer & UI/UX Designer**, feito com **Next.js, TypeScript e Tailwind CSS**.
 
 🔗 **Acesse o site:** [talles-oliveira-dun.vercel.app](https://talles-oliveira-dun.vercel.app)
 

@@ -14,11 +14,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Talles Oliveira | Front-end Developer & UI/UX Designer",
+  title: "Talles Oliveira | Full Stack Developer & UI/UX Designer",
   description:
-    "Portfólio de Talles Oliveira, desenvolvedor front-end e designer UI/UX. Do protótipo no Figma ao código em produção com React, Next.js e TypeScript.",
+    "Portfólio de Talles Oliveira, desenvolvedor full stack e designer UI/UX. Do protótipo no Figma ao código em produção com React, Next.js, Node.js e TypeScript.",
   openGraph: {
-    title: "Talles Oliveira | Front-end Developer & UI/UX Designer",
+    title: "Talles Oliveira | Full Stack Developer & UI/UX Designer",
     description: "Do protótipo no Figma ao código em produção.",
     locale: "pt_BR",
     type: "website",

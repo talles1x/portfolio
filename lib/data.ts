@@ -49,7 +49,7 @@ export type UxLaw = {
 
 export const profile = {
   name: "Talles Oliveira",
-  role: "Front-end Developer & UI/UX Designer",
+  role: "Full Stack Developer & UI/UX Designer",
   location: "Monteiro – PB, Brasil",
   about: [
     "Desenvolvo interfaces pensando primeiro em quem vai usar. Começo no Figma, com wireframes e protótipos navegáveis guiados por Leis de UX e Gestalt, e levo o design até o código com React, Next.js e TypeScript.",
@@ -324,7 +324,7 @@ export const uxLaws: UxLaw[] = [
   {
     name: "Limiar de Doherty",
     rule: "Respostas abaixo de 400 ms mantêm a pessoa engajada.",
-    applied: "Cada interação, como este card de Design ↔ Código, responde na hora.",
+    applied: "Cada interação, como o minijogo do topo, responde na hora.",
     target: "design-code",
   },
 

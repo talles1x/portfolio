@@ -4,6 +4,7 @@ import { Counters } from "@/components/Counters";
 import { Featured } from "@/components/Featured";
 import { HeroField } from "@/components/HeroField";
 import { HoverList } from "@/components/HoverList";
+import { ScrollBeam } from "@/components/ScrollBeam";
 import { Header } from "@/components/Header";
 import { ArrowDown, ArrowUpRight, Github, Linkedin } from "@/components/Icons";
 import { Projects } from "@/components/Projects";
@@ -23,6 +24,8 @@ export default function Home() {
       <Header />
       <CommandPalette />
 
+      <div className="relative isolate">
+      <ScrollBeam />
       <main id="conteudo" className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         {/* ---------- Hero ---------- */}
         <section id="inicio" className="relative isolate grid items-center gap-14 py-16 sm:py-24 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1.1fr_1fr]">
@@ -39,7 +42,7 @@ export default function Home() {
             </h1>
 
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
-              Sou <strong className="font-semibold text-fg">{profile.name}</strong>, desenvolvedor front-end e
+              Sou <strong className="font-semibold text-fg">{profile.name}</strong>, desenvolvedor full stack e
               designer UI/UX. Desenho a interface, testo com quem usa e entrego em React,
               Next.js e TypeScript.
             </p>
@@ -78,7 +81,7 @@ export default function Home() {
           <div className="rise [animation-delay:120ms]">
             <DesignCode />
             <p className="mt-3 text-center font-mono text-xs text-muted">
-              ← → para trocar de aba
+              arraste, toque ou use ← →
             </p>
           </div>
         </section>
@@ -192,7 +195,7 @@ export default function Home() {
               Bora construir algo juntos?
             </h2>
             <p className="mt-5 max-w-xl text-lg text-white/80">
-              Estou aberto a oportunidades como desenvolvedor front-end. A forma mais rápida de falar comigo é
+              Estou aberto a oportunidades como desenvolvedor full stack. A forma mais rápida de falar comigo é
               pelo LinkedIn.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
@@ -216,6 +219,7 @@ export default function Home() {
           </div>
         </section>
       </main>
+      </div>
 
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">

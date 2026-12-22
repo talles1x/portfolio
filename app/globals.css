@@ -273,6 +273,42 @@ body {
   }
 }
 
+/* ---------- Minijogo do topo ---------- */
+.piece {
+  transition: transform 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.piece:hover {
+  transform: rotate(0deg) scale(1.04);
+}
+.piece.is-wrong {
+  animation: shake 420ms ease;
+}
+@keyframes shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.slot-in {
+  width: 100%;
+  animation: pop 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.bubble-in {
+  animation: bubble 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: left top;
+}
+@keyframes bubble {
+  from { transform: translateY(12px) scale(0.9); opacity: 0; }
+}
+.task-in {
+  animation: task 350ms ease;
+}
+@keyframes task {
+  from { transform: translateY(-8px); opacity: 0; }
+}
+
 /* Respeita quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
   html {
