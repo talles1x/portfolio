@@ -61,11 +61,8 @@ export function Header() {
         style={{ transform: `scaleX(${progress})` }}
       />
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
-        <a href="#inicio" className="flex items-center gap-2 font-semibold tracking-tight text-fg">
-          <span className="grid size-8 place-items-center rounded-lg bg-accent-solid font-mono text-sm text-on-accent">
-            T
-          </span>
-          <span>Talles Oliveira</span>
+        <a href="#inicio" className="text-[17px] font-semibold tracking-[-0.02em] text-fg">
+          Talles Oliveira<span className="text-accent">.</span>
         </a>
 
         <nav id="site-nav" aria-label="Seções" className="ml-auto hidden lg:block">
