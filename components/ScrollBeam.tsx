@@ -26,13 +26,15 @@ export function ScrollBeam() {
       const secs = Array.from(host.querySelectorAll<HTMLElement>(":scope > section, :scope > main > section"));
       const pad = w < 640 ? 10 : Math.max(24, (w - 1152) / 2 - 24);
       const L = pad, R = w - pad;
-      const pts: [number, number][] = [[w * 0.62, 90]];
+      // começa escondido na lateral, abaixo do topo, e só atravessa nas divisas entre seções
+      const pts: [number, number][] = [];
       secs.forEach((s, i) => {
         const y = s.getBoundingClientRect().top + window.scrollY - top;
         if (i === 0) return;
         const x = i % 2 ? L : R;
-        pts.push([x, y + 70]);
-        pts.push([x, y + s.offsetHeight - 70]);
+        if (i === 1) pts.push([x, y - 120]);
+        pts.push([x, y + 110]);
+        pts.push([x, y + s.offsetHeight - 110]);
       });
       pts.push([w / 2, h - 40]);
       // curva suave (Catmull-Rom → Bézier)
@@ -60,6 +62,7 @@ export function ScrollBeam() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       p.style.strokeDashoffset = q.style.strokeDashoffset = "0";
       g.style.display = "none";
+      el.style.opacity = "1";
       return;
     }
     // tabela comprimento → y para achar rápido onde a ponta deve estar
@@ -68,7 +71,7 @@ export function ScrollBeam() {
     for (let i = 0; i <= N; i++) ys[i] = p.getPointAtLength((i / N) * total).y;
     for (let i = 1; i <= N; i++) ys[i] = Math.max(ys[i], ys[i - 1]);
 
-    let raf = 0, cur = 0;
+    let raf = 0, cur = 0, ang = 90, vis = 0;
     const target = () => {
       const top = el.getBoundingClientRect().top;
       const y = window.innerHeight * 0.62 - top;
@@ -80,23 +83,38 @@ export function ScrollBeam() {
       }
       return (lo / N) * total;
     };
-    const tick = () => {
+    let last = performance.now();
+    const tick = (now: number = performance.now()) => {
+      const dt = Math.min(64, now - last) / 16.7;
+      last = now;
       const t = target();
-      cur += (t - cur) * 0.12;
-      if (Math.abs(t - cur) < 0.5) cur = t;
+      // aproximação suave e independente da taxa de quadros
+      const k = 1 - Math.pow(1 - 0.06, dt);
+      // limita a velocidade para as travessias deslizarem em vez de saltar
+      const gap = t - cur;
+      const vmax = (20 + Math.abs(gap) * 0.012) * dt;
+      cur += Math.max(-vmax, Math.min(vmax, gap * k));
+      if (Math.abs(t - cur) < 0.3) cur = t;
       p.style.strokeDashoffset = q.style.strokeDashoffset = `${total - cur}`;
       const a = p.getPointAtLength(cur);
-      const b = p.getPointAtLength(Math.max(0, cur - 6));
-      const ang = (Math.atan2(a.y - b.y, a.x - b.x) * 180) / Math.PI;
+      const b = p.getPointAtLength(Math.max(0, cur - 24));
+      const want = (Math.atan2(a.y - b.y, a.x - b.x) * 180) / Math.PI;
+      const diff = ((want - ang + 540) % 360) - 180;
+      ang += diff * (1 - Math.pow(1 - 0.12, dt));
       g.setAttribute("transform", `translate(${a.x} ${a.y}) rotate(${ang})`);
-      g.style.opacity = cur > 4 && cur < total - 4 ? "1" : "0";
-      raf = cur === t ? 0 : requestAnimationFrame(tick);
+      // só aparece depois de descer um pouco
+      const want_vis = window.scrollY > window.innerHeight * 0.35 && cur < total - 4 ? 1 : 0;
+      vis += (want_vis - vis) * k * 1.5;
+      if (Math.abs(want_vis - vis) < 0.01) vis = want_vis;
+      el.style.opacity = `${Math.min(1, window.scrollY / (window.innerHeight * 0.6))}`;
+      g.style.opacity = `${vis}`;
+      raf = cur === t && vis === want_vis ? 0 : requestAnimationFrame(tick);
     };
     const ask = () => {
       if (!raf) raf = requestAnimationFrame(tick);
     };
     cur = target();
-    tick();
+    tick(last);
     window.addEventListener("scroll", ask, { passive: true });
     window.addEventListener("resize", ask);
     return () => {
@@ -107,7 +125,7 @@ export function ScrollBeam() {
   }, [geo]);
 
   return (
-    <div ref={wrap} aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden" style={{ height: geo?.h ?? 0 }}>
+    <div ref={wrap} aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden" style={{ height: geo?.h ?? 0, opacity: 0 }}>
       {geo && (
         <svg width={geo.w} height={geo.h} className="block">
           <defs>
@@ -128,7 +146,7 @@ export function ScrollBeam() {
             <path ref={path} d={geo.d} fill="none" stroke="var(--accent)" strokeWidth="1.6" strokeLinecap="round" />
           </g>
           {/* ponta da flecha */}
-          <g ref={head} style={{ opacity: 0, transition: "opacity 300ms" }}>
+          <g ref={head} style={{ opacity: 0 }}>
             <circle r="22" fill="url(#beam-head)" opacity="0.55" />
             <path d="M-14,-5 L4,0 L-14,5 Z" fill="var(--accent)" />
             <circle r="2.6" fill="#fff" />
