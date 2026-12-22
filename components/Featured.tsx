@@ -29,14 +29,14 @@ export function Featured() {
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            e.target.setAttribute("data-on", "");
+            e.target.querySelectorAll("[data-reveal]").forEach((el) => el.setAttribute("data-on", ""));
             io.unobserve(e.target);
           }
         });
       },
       { rootMargin: "0px 0px -18% 0px" },
     );
-    items.forEach((el) => io.observe(el));
+    list.querySelectorAll(":scope > li").forEach((el) => io.observe(el));
 
     // parallax: só transform, agendado no próximo quadro
     const frames = Array.from(list.querySelectorAll<HTMLElement>("[data-parallax]"));
@@ -68,13 +68,14 @@ export function Featured() {
   }, []);
 
   return (
-    <ol ref={root} className="space-y-24 sm:space-y-32">
+    <ol ref={root} className="feat-list space-y-24 sm:space-y-32">
       {featured.map((p, i) => {
         const flip = i % 2 === 1;
         return (
           <li key={p.title} className="feat grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             {/* imagem do trabalho */}
             <a
+              style={{ "--dir": flip ? 1 : -1 } as React.CSSProperties}
               href={p.href}
               target="_blank"
               rel="noreferrer"
