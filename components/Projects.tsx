@@ -43,7 +43,7 @@ export function Projects() {
 
       <div className="mt-8 grid gap-5 md:grid-cols-2">
         {visible.map((project, i) => (
-          <div key={project.title} className="rise" style={{ animationDelay: `${i * 50}ms` }}>
+          <div key={project.title} className="proj-in rise" style={{ animationDelay: `${i * 50}ms` }}>
             <ProjectCard project={project} tagsId={i === 0 ? "project-tags" : undefined} />
           </div>
         ))}

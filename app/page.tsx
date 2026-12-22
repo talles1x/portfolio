@@ -1,6 +1,9 @@
 import { CommandPalette } from "@/components/CommandPalette";
 import { DesignCode } from "@/components/DesignCode";
+import { Counters } from "@/components/Counters";
 import { Featured } from "@/components/Featured";
+import { HeroField } from "@/components/HeroField";
+import { HoverList } from "@/components/HoverList";
 import { Header } from "@/components/Header";
 import { ArrowDown, ArrowUpRight, Github, Linkedin } from "@/components/Icons";
 import { Projects } from "@/components/Projects";
@@ -22,17 +25,12 @@ export default function Home() {
 
       <main id="conteudo" className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         {/* ---------- Hero ---------- */}
-        <section id="inicio" className="relative grid items-center gap-14 py-16 sm:py-24 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1.1fr_1fr]">
+        <section id="inicio" className="relative isolate grid items-center gap-14 py-16 sm:py-24 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[1.1fr_1fr]">
+          <HeroField />
           <div className="rise">
-            <p className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-sm text-muted">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-              </span>
-              Aberto a vagas de front-end
-            </p>
 
-            <h1 className="mt-6 text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.035em] text-fg sm:text-6xl lg:text-7xl">
+
+            <h1 className="text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.035em] text-fg sm:text-6xl lg:text-7xl">
               Do Figma ao{" "}
               <span id="hero-highlight" className="text-accent">
                 código
@@ -105,25 +103,25 @@ export default function Home() {
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <dl className="divide-y divide-line rounded-3xl border border-line bg-surface">
-              <div className="p-6">
-                <dt className="font-mono text-xs text-muted">Formação</dt>
-                <dd className="mt-1.5 font-semibold text-fg">{education.course}</dd>
-                <dd className="text-sm text-muted">
-                  {education.school} · {education.period}
-                </dd>
-              </div>
-              <div className="p-6">
-                <dt className="font-mono text-xs text-muted">Foco</dt>
-                <dd className="mt-1.5 font-semibold text-fg">Interfaces web e mobile</dd>
-                <dd className="text-sm text-muted">React, Next.js, React Native e Figma</dd>
-              </div>
-            </dl>
+            <div className="self-end font-mono text-sm leading-relaxed text-muted">
+              <p className="text-fg">{education.course}</p>
+              <p>
+                {education.school} · {education.period}
+              </p>
+            </div>
+          </div>
+        </Section>
+
+        {/* ---------- O que eu faço ---------- */}
+        <Section id="faco" wide index="03" label="o que eu faço" title="Quatro coisas que eu faço bem." intro="Passe o mouse em cada uma para ver um trabalho de verdade.">
+          <HoverList />
+          <div className="mt-20">
+            <Counters />
           </div>
         </Section>
 
         {/* ---------- Experiência ---------- */}
-        <Section id="experiencia" index="03" label="experiência" title="Onde já atuei.">
+        <Section id="experiencia" index="04" label="experiência" title="Onde já atuei.">
           <ol className="relative space-y-10 border-l border-line pl-8">
             {experiences.map((exp) => (
               <li key={exp.company} className="relative">
@@ -148,7 +146,7 @@ export default function Home() {
         {/* ---------- Projetos ---------- */}
         <Section
           id="projetos"
-          index="04"
+          index="05"
           label="projetos"
           title="Outros projetos."
           intro="Projetos próprios e da faculdade, todos com link para o código. Filtre pelo tipo que mais te interessa."
@@ -159,7 +157,7 @@ export default function Home() {
         {/* ---------- Leis de UX ---------- */}
         <Section
           id="ux"
-          index="05"
+          index="06"
           label="leis de ux"
           title="As Leis de UX deste site."
           intro="Cada decisão aqui tem um motivo. Clique numa lei para ver onde ela foi aplicada."
@@ -168,7 +166,7 @@ export default function Home() {
         </Section>
 
         {/* ---------- Stack ---------- */}
-        <Section id="stack" index="06" label="stack" title="Ferramentas do dia a dia.">
+        <Section id="stack" index="07" label="stack" title="Ferramentas do dia a dia.">
           <div id="stack-grid" className="grid gap-4 sm:grid-cols-2">
             {Object.entries(stack).map(([group, items]) => (
               <div key={group} className="rounded-3xl border border-line bg-surface p-6">
@@ -189,7 +187,7 @@ export default function Home() {
         <section id="contato" aria-labelledby="contato-title" className="border-t border-line py-20 sm:py-28">
           <div className="relative overflow-hidden rounded-[2rem] bg-accent-solid px-6 py-14 text-on-accent sm:px-14 sm:py-20">
             <div aria-hidden className="absolute -right-24 -top-24 size-80 rounded-full border-[40px] border-white/10" />
-            <p className="font-mono text-sm text-white/70">07 / contato</p>
+            <p className="font-mono text-sm text-white/70">08 / contato</p>
             <h2 id="contato-title" className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight sm:text-6xl">
               Bora construir algo juntos?
             </h2>

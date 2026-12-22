@@ -149,6 +149,63 @@ export const featured: Featured[] = [
   },
 ];
 
+export type Craft = {
+  word: string;
+  tag: string;
+  text: string;
+  image: string;
+  position?: string;
+  href: string;
+  linkLabel: string;
+};
+
+/** O que eu faço: cada palavra mostra um trabalho real ao passar o mouse. */
+export const crafts: Craft[] = [
+  {
+    word: "Front-end",
+    tag: "código",
+    text: "Sites com movimento e performance, do layout ao deploy.",
+    image: "/projetos/one-tech.jpg",
+    position: "left top",
+    href: "https://site-one-tech.vercel.app",
+    linkLabel: "One Tech Films",
+  },
+  {
+    word: "Interfaces",
+    tag: "design",
+    text: "Do wireframe no Figma à landing page que gera pedidos.",
+    image: "/projetos/baby-piscinas.jpg",
+    href: "https://babypiscinasbr.com.br",
+    linkLabel: "Baby Piscinas",
+  },
+  {
+    word: "Automação",
+    tag: "back-end",
+    text: "Bots e painéis que tiram o trabalho repetitivo da equipe.",
+    image: "/projetos/chatbot-telecom.jpg",
+    position: "left center",
+    href: "https://github.com/talles1x/Chatbot-Telecom",
+    linkLabel: "Chatbot Telecom",
+  },
+  {
+    word: "Audiovisual",
+    tag: "one tech",
+    text: "Fora do código, filmo, fotografo e piloto drone na One Tech Films.",
+    image: "/projetos/audiovisual.jpg",
+    position: "center 60%",
+    href: "https://www.instagram.com/onetechfilms/",
+    linkLabel: "@onetechfilms",
+  },
+];
+
+/** Só números comprovados. */
+export const numbers: { value: string; suffix?: string; label: string }[] = [
+  { value: "8", label: "projetos neste portfólio, todos com link" },
+  { value: "3", label: "trabalhos no ar, usados por clientes reais" },
+  { value: "100", suffix: "+", label: "frases reais testadas no Chatbot Telecom" },
+  { value: "0", label: "dependências no site da One Tech Films" },
+];
+
 export const categories: Category[] = ["Web", "Mobile", "Design", "Algoritmos"];
 
 export const projects: Project[] = [

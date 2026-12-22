@@ -8,6 +8,7 @@ import { ThemeToggle } from "./ThemeToggle";
 export const nav = [
   { label: "Destaques", id: "destaques" },
   { label: "Sobre", id: "sobre" },
+  { label: "O que faço", id: "faco" },
   { label: "Experiência", id: "experiencia" },
   { label: "Projetos", id: "projetos" },
   { label: "Leis de UX", id: "ux" },
